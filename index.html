@@ -20,6 +20,11 @@ button{border:0;border-radius:11px;padding:13px 18px;font:700 14px inherit;curso
 .controls{display:flex;justify-content:space-between;gap:10px;margin-top:24px}.secondary{background:#213b56;color:#eaf3fb}.submit{background:#c85f58;color:white}.small{font-size:12px;color:var(--muted);margin-top:14px}
 #result{display:none;text-align:center}.score{font-size:64px;font-weight:900;color:var(--gold);line-height:1.2}.resultbox{max-width:620px;margin:auto}.status{padding:12px;border-radius:10px;background:#143a42;color:#b9fff4;margin-top:16px;font-size:13px}
 @media(max-width:800px){main{margin:20px auto}.grid,.examgrid{grid-template-columns:1fr}.hero{padding:25px}.card{padding:20px}header{padding:16px 20px}}
+
+#review{max-width:820px;margin:26px auto 0;text-align:left}#review h2{font-size:20px;margin:0 0 6px}#review .sub{color:var(--muted);font-size:13px;margin-bottom:16px}
+.rv{background:#10223aee;border:1px solid var(--line);border-left:4px solid var(--red);border-radius:14px;padding:18px;margin:12px 0}.rv .no{color:var(--red);font-size:12px;font-weight:800;letter-spacing:.1em;margin-bottom:6px}.rv .q{font-weight:700;margin-bottom:10px}
+.rv .ans{font-size:13px;margin:4px 0;padding:8px 10px;border-radius:8px}.rv .mine{background:#ff777718;color:#ffb3b3}.rv .right{background:#52d6c51a;color:#b9fff4}.rv .why{margin-top:10px;font-size:13px;color:#d6e2ef;border-top:1px dashed #35516f;padding-top:10px}
+.allright{padding:18px;border-radius:14px;background:#143a42;color:#b9fff4;text-align:center}.retry{display:none;margin-top:12px;background:#e9bd69;color:#172235}
 </style></head><body>
 <header><div class="brand">UT <span>• ASSESSMENT PORTAL</span></div><div class="badge">UJIAN AKHIR SEMESTER</div></header>
 <main>
@@ -47,10 +52,10 @@ button{border:0;border-radius:11px;padding:13px 18px;font:700 14px inherit;curso
   <aside class="card"><h2>Navigasi Soal</h2><div class="navgrid" id="nav"></div><p class="small" id="answered">0 dari 45 soal terjawab</p><button class="primary submit" onclick="confirmSubmit()">KIRIM JAWABAN</button><p class="small">Hijau = sudah dijawab · Garis emas = posisi aktif</p></aside>
  </div>
 </section>
-<section id="result"><div class="hero resultbox"><div class="eyebrow">Submission complete</div><h1>Ujian telah dikirim</h1><div class="score" id="score">0</div><p id="resultText"></p><div class="status" id="saveStatus">Mengirim hasil ke server...</div></div></section>
+<section id="result"><div class="hero resultbox"><div class="eyebrow">Submission complete</div><h1>Ujian telah dikirim</h1><div class="score" id="score">0</div><p id="resultText"></p><div class="status" id="saveStatus">Mengirim hasil ke server...</div><button class="retry" id="retryBtn" onclick="saveResult(lastScore,lastAuto)">KIRIM ULANG KE SERVER</button></div><div id="review"></div></section>
 </main>
 <script>
-const GAS_URL = "https://script.google.com/macros/s/AKfycbwzjS5w5B3FhJ-h35KxjVFZfkoe4sVGLKq7oXsrBGAySmnuBEvYMG0DTkPVkp6h9LRWQg/exec";
+const GAS_URL = "https://script.google.com/macros/s/AKfycby2ou_mjedK3x2yB24i0BP8ku1cmCJTMsZil5ABiUPSbCUf3bwx1MrEoJ1t7FLndOhN/exec";
 const QUESTIONS = [["A manager writes: “We went to Bandung for the weekend. Lots to tell you.” Which revision best follows the conventions of formal English?",["Went to Bandung for the weekend; we have lots to tell you.","We went to Bandung for the weekend, and we have many things to tell you.","We’ve been to Bandung for the weekend and lots to tell.","Bandung was where we went for the weekend; lots to tell you."],1],["A company wants employees to work across teams, reduce structural layers, and access information through technology, while retaining managers who evaluate performance. Which organizational structure best fits this description?",["Traditional hierarchy","Flat organization","Flatter hierarchy","Holacratic organization"],2],["A business memo announces a new procedure. It identifies the subject, explains why the memo is being issued, gives the relevant details (who, what, where, when, why, and how), and ends by asking employees to complete a form. Which part contains the request for action?",["Subject line","Introduction","Discussion","Directive close"],3],["A business document contains correct grammar and spelling, but its ideas are poorly ordered, the layout is confusing, and the tone does not suit its readers. According to Brieger’s writing standards, which component is most clearly deficient?",["Accuracy","Fluency","Effectiveness","Vocabulary"],2],["A buyer requests a sample before placing a large order. Which type of request letter is most appropriate?",["Asking for goods on approval","Asking for samples or demonstrations","Asking for an estimate or tender","Asking for a prospectus"],1],["A candidate has completed an interview and wants to reinforce their interest in the position. According to the material, what is the most appropriate action?",["Send a detailed thank-you letter within 24 hours, emphasizing the interview, relevant qualifications, and interest.","Wait until the employer announces the result before writing.","Send an informal message without mentioning the interviewer’s name.","Send original testimonials and ask for an immediate job offer."],0],["Which sentence contains a non-identifying relative clause?",["The employee who manages the account is absent.","The documents that you requested have arrived.","Mr. Go, to whom you spoke yesterday, is our Personnel Manager.","The person who called left a message."],2],["An applicant has limited employment history but wants to emphasize skills gained through education, training, and activities. Which CV format is most suitable?",["Chronological resume","Functional resume","Reverse-chronological resume","Reference-only resume"],1],["During a negotiation, one party offers a concession that costs little to them but is highly valuable to the other party. What principle does this demonstrate?",["Giving away the most important demand first","Making concessions strategically according to each party’s priorities","Ending the negotiation before discussing alternatives","Avoiding clarification to preserve bargaining power"],1],["A presenter repeats the main points and then proposes two actions based on the discussion. How is this best described?",["A summary only","A conclusion, because it includes recommendations","An introduction","A discussion section"],1],["A reader first examines headings, bold terms, diagrams, and the summary; then turns headings into questions; finally reads selectively to locate answers. Which sequence is being applied?",["Read–Survey–Review","Survey–Question–Read","Recite–Review–Survey","Question–Recite–Review"],1],["Which email subject line is the most effective from the recipient’s point of view?",["Quick question","Contacting you","Important","Meeting RE: damaged escalator on March 12th"],3],["A company needs to inform staff about a policy change. The message must be explicit and prevent misunderstanding. Which type of written business communication is most suitable?",["Informative communication","Persuasive communication","Negative communication","Result-oriented communication"],0],["A formal letter begins with “Dear Sir or Madam”. Which complimentary close is conventionally appropriate?",["Best wishes","Yours sincerely","Yours faithfully","See you soon"],2],["A reader wants to identify the main idea of a paragraph without reading every word. Which reading technique should be used?",["Scanning","Skimming","Reciting","Reviewing"],1],["Which option correctly describes the difference between a traditional hierarchy and a flat organization?",["A traditional hierarchy distributes decisions equally, while a flat organization centralizes them.","A traditional hierarchy uses top-down communication, while a flat organization treats members as equals.","Both structures eliminate managers and executives.","A flat organization is designed only for very large corporations."],1],["Which department is primarily responsible for domestic and international sales, advertising, public relations, and sales staff training?",["Finance","Production","Marketing","Human resources"],2],["In a formal business context, which expression is more appropriate?",["I reckon this plan is great.","This plan is pretty cool.","I believe this plan offers significant opportunities.","This plan is gonna work."],2],["Which of the following is an example of a colloquial expression?",["Commence","Gonna","Demonstrate","Require"],1],["Which topic is generally considered safe for casual conversation?",["A colleague’s salary","Religious beliefs","The weather","Controversial political conflict"],2],["In an email, why should the sender explicitly mention an attachment?",["The recipient may not notice that a file has been attached.","Attachments automatically disappear after sending.","It makes the email informal.","It replaces the subject line."],0],["Which set contains the five principles of an effective memo (5C)?",["Clear, Complete, Concise, Courteous, Correct","Creative, Casual, Complex, Correct, Current","Clear, Critical, Concise, Conventional, Comprehensive","Complete, Complicated, Courteous, Creative, Correct"],0],["Which business-writing type is primarily intended to convince readers about a particular issue?",["Informative","Negative","Persuasive","Result-oriented"],2],["Which item is NOT one of the ten elements of a formal business letter listed in the material?",["Letterhead","Reference","Complimentary close","Hashtag"],3],["What is the main purpose of the recommendation section in a business report?",["To repeat the report title","To suggest actions or solutions based on the conclusions","To list the writer’s personal details","To provide the recipient’s address"],1],["Which situation best represents an unsolicited application letter?",["Applying for a vacancy advertised in a newspaper","Applying after receiving a direct invitation from a recruiter","Offering one’s qualifications to a company without knowing whether a vacancy exists","Responding to an online job advertisement"],2],["What is the main purpose of an application letter?",["To obtain an immediate employment contract","To secure an opportunity for an interview","To replace the CV completely","To negotiate salary before meeting the employer"],1],["Which resume type emphasizes the positions held and career progression?",["Functional resume","Skill-based resume","Chronological resume","Personal statement"],2],["Which expression is suitable for politely suggesting an alternative meeting time?",["You must meet me next Tuesday.","How about next Tuesday instead?","I refuse to meet on Monday.","You are wrong about the schedule."],1],["Which statement best distinguishes skimming from scanning?",["Skimming finds specific details; scanning identifies the general idea.","Skimming identifies the main idea; scanning searches for specific information.","Both require reading every word carefully.","Both are stages that take place after reviewing."],1],["What does ASAP stand for?",["As Soon As Possible","At Some Available Place","After Sending A Proposal","As Simple As Practical"],0],["Which expression is an example of slang?",["Please acknowledge this email.","My co-workers are like frenemies to me.","I would like to inquire about the fees.","We have pleasure in confirming your order."],1],["Which greeting is appropriate when meeting someone in the evening?",["Good night","Good evening","Goodbye evening","Night good"],1],["What does CEO stand for?",["Chief Employment Officer","Central Executive Organization","Chief Executive Officer","Company Evaluation Officer"],2],["Which department is responsible for ensuring that a company’s expenditure does not exceed its income and for handling taxes?",["Marketing department","Production department","Finance department","Sales department"],2],["Which adjective means “very busy and full of activity” when describing a place?",["Ancient","Bustling","Inexpensive","Polluted"],1],["What does the word email function as in the sentence “I’ll email you later today”?",["Verb","Adjective","Adverb","Preposition"],0],["What does memo stand for?",["Memorandum","Memorization","Membership","Memorabilia"],0],["Which part of a memo states its main topic?",["Signature","Subject line","Complimentary close","Attachment"],1],["Which abbreviation commonly indicates a public limited company?",["Ltd","Plc","Bros","Co"],1],["Which phrase is commonly used to express thanks in a formal business letter?",["You made my day.","Thank you for your time.","LOL, thanks!","Cheers, mate!"],1],["Which information is normally included in the personal details section of a CV?",["Company profit","Name, address, email, and telephone number","Product specifications","Meeting minutes"],1],["What is the purpose of referees in a CV?",["To provide people who can recommend or verify the applicant’s abilities","To describe the applicant’s hobbies only","To list the companies the applicant wants to establish","To state the expected salary"],0],["What is the first stage of the SQ3R reading strategy?",["Question","Read","Survey","Review"],2],["Which stage of SQ3R requires the reader to retell the material in their own words? ",["Survey","Recite","Question","Review"],1]];
 let answers=Array(QUESTIONS.length).fill(null), current=0, seconds=5400, timerInt=null, strikes=0, submitted=false, shuffled=[];
 const letters=["A","B","C","D"];
@@ -107,16 +112,98 @@ function confirmSubmit(){let blank=answers.filter(x=>x===null).length;if(!confir
 function finish(auto){if(submitted)return;submitted=true;clearInterval(timerInt);if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
  let score=0;answers.forEach((a,i)=>{if(a===QUESTIONS[i][2])score++;});
  document.getElementById('exam').style.display='none';document.getElementById('result').style.display='block';document.getElementById('score').textContent=Math.round(score/45*100);
- document.getElementById('resultText').textContent=`${candidate.nama} · ${candidate.nim} · ${candidate.prodi}. Jawaban benar ${score} dari 45 soal.${auto?' Ujian berakhir karena waktu habis.':''}`;
+ document.getElementById('resultText').textContent=`${candidate.nama} · ${candidate.nim} · ${candidate.prodi}. Jawaban benar ${score} dari 45 soal.${auto?' Ujian berakhir karena waktu habis atau batas pelanggaran tercapai.':''}`;
+ submittedAtISO=new Date().toISOString();
+ showReview();
  saveResult(score,auto);
 }
+let lastScore=0,lastAuto=false,submittedAtISO='';
 function saveResult(score,auto){
- const status=document.getElementById('saveStatus');
- if(!GAS_URL.startsWith('https://script.google.com/')){status.textContent='Konfigurasi belum lengkap: tempel URL Web App Apps Script pada variabel GAS_URL.';return;}
- const payload={token:'UAS_UT_2026',nama:candidate.nama,nim:candidate.nim,prodi:candidate.prodi,score:score,total:45,nilai:Math.round(score/45*100),answers:answers.map((a,i)=>({no:i+1,jawaban:a===null?'':letters[a],benar:a===QUESTIONS[i][2]})),violations:strikes,autoSubmitted:auto,submittedAt:new Date().toISOString()};
- const callback='cb_'+Date.now();window[callback]=res=>{status.textContent=res&&res.ok?'Hasil berhasil tersimpan ke Google Sheets.':'Pengiriman gagal. Hubungi pengawas dan jangan tutup halaman.';delete window[callback];};
- const script=document.createElement('script');script.onerror=()=>{status.textContent='Koneksi ke Google Sheets gagal. Periksa internet atau URL Apps Script.';delete window[callback];};
- script.src=GAS_URL+'?callback='+callback+'&payload='+encodeURIComponent(JSON.stringify(payload));document.body.appendChild(script);
+ lastScore=score;lastAuto=auto;
+ const status=document.getElementById('saveStatus'),retry=document.getElementById('retryBtn');
+ retry.style.display='none';
+ if(!GAS_URL.startsWith('https://script.google.com/')){status.textContent='Konfigurasi belum lengkap: URL Apps Script belum diisi pada GAS_URL.';return;}
+ status.textContent='Mengirim hasil ke server...';
+ const payload={token:'UAS_UT_2026',nama:candidate.nama,nim:candidate.nim,prodi:candidate.prodi,score:score,total:45,nilai:Math.round(score/45*100),
+   jawaban:answers.map(a=>a===null?'-':letters[a]).join(''),
+   benar:answers.map((a,i)=>a===QUESTIONS[i][2]?1:0).join(''),
+   violations:strikes,autoSubmitted:auto,submittedAt:submittedAtISO};
+ const callback='cb_'+Date.now();let done=false;
+ const script=document.createElement('script');
+ let timer=null;
+ const cleanup=()=>{clearTimeout(timer);delete window[callback];script.remove();};
+ const fail=msg=>{if(done)return;done=true;cleanup();status.textContent=msg;retry.style.display='inline-block';};
+ timer=setTimeout(()=>fail('Server tidak merespons. Pastikan Apps Script sudah di-deploy sebagai Web App (akses: Anyone), lalu klik KIRIM ULANG.'),20000);
+ window[callback]=res=>{if(done)return;done=true;cleanup();
+   if(res&&res.ok){status.textContent='Hasil berhasil tersimpan ke Google Sheets.';}
+   else{status.textContent='Server menolak data: '+((res&&res.msg)||'tidak diketahui')+'. Klik KIRIM ULANG atau hubungi pengawas.';retry.style.display='inline-block';}};
+ script.onerror=()=>fail('Gagal terhubung ke Apps Script (URL salah, akses belum "Anyone", atau script belum di-deploy ulang). Klik KIRIM ULANG setelah diperbaiki.');
+ script.src=GAS_URL+'?callback='+callback+'&payload='+encodeURIComponent(JSON.stringify(payload));
+ document.body.appendChild(script);
+}
+const EXPL=[
+"Bahasa Inggris formal memakai kalimat lengkap (subjek + predikat) tanpa fragmen atau ungkapan lisan. Opsi B lengkap dan sopan, sedangkan yang lain masih berupa fragmen atau janggal.",
+"Struktur yang mengurangi lapisan, mendorong kerja lintas tim, dan memakai teknologi untuk akses informasi, tetapi masih memiliki manajer penilai kinerja, adalah flatter hierarchy. Flat organization murni hampir tidak punya manajer.",
+"Permintaan tindakan (misalnya mengisi formulir) berada di bagian penutup memo yang disebut directive close.",
+"Tata bahasa benar (accuracy) dan lancar, tetapi urutan ide, tata letak, dan nada tidak sesuai pembaca. Itu berarti tulisan kurang efektif (effectiveness).",
+"Pembeli yang meminta contoh sebelum memesan dalam jumlah besar memakai surat permintaan sampel atau demonstrasi (asking for samples or demonstrations).",
+"Setelah wawancara, langkah yang tepat adalah mengirim surat terima kasih yang rinci dalam 24 jam, menyebut wawancara, kualifikasi relevan, dan minat pada posisi tersebut.",
+"Non-identifying (non-defining) relative clause hanya memberi informasi tambahan dan diapit koma, seperti pada \"Mr. Go, to whom you spoke yesterday, ...\". Opsi lain adalah identifying clause tanpa koma.",
+"Functional resume menonjolkan keterampilan dari pendidikan, pelatihan, dan kegiatan, sehingga cocok bagi pelamar dengan riwayat kerja terbatas.",
+"Dalam negosiasi, konsesi yang murah bagi satu pihak tetapi berharga bagi pihak lain menunjukkan prinsip konsesi strategis sesuai prioritas masing-masing pihak.",
+"Mengulang poin utama lalu mengusulkan tindakan berdasarkan diskusi adalah conclusion (kesimpulan), bukan sekadar ringkasan, karena memuat rekomendasi.",
+"Urutan yang dijelaskan (melihat judul/diagram/ringkasan, mengubah judul menjadi pertanyaan, lalu membaca selektif) adalah Survey–Question–Read dari SQ3R.",
+"Subject line yang efektif spesifik dan jelas bagi penerima, misalnya menyebut topik dan tanggal. Opsi lain terlalu umum.",
+"Pesan yang harus eksplisit dan mencegah salah paham, seperti pemberitahuan perubahan kebijakan, termasuk komunikasi informatif (informative communication).",
+"Salam \"Dear Sir or Madam\" (nama penerima tidak diketahui) berpasangan dengan penutup \"Yours faithfully\". \"Yours sincerely\" dipakai jika nama penerima diketahui.",
+"Skimming adalah membaca cepat untuk menangkap gagasan utama tanpa membaca setiap kata. Scanning mencari informasi tertentu.",
+"Hierarki tradisional bersifat top-down, sedangkan flat organization memperlakukan anggota lebih setara.",
+"Departemen marketing menangani penjualan domestik dan internasional, iklan, hubungan masyarakat, dan pelatihan staf penjualan.",
+"Konteks formal memerlukan bahasa yang sopan dan netral. \"I believe this plan offers significant opportunities\" formal, sedangkan lainnya kolokial.",
+"\"Gonna\" adalah ungkapan kolokial (bahasa lisan). Commence, demonstrate, dan require termasuk kata formal.",
+"Cuaca (the weather) adalah topik aman untuk obrolan santai. Gaji, agama, dan konflik politik sensitif.",
+"Lampiran perlu disebutkan secara eksplisit karena penerima bisa saja tidak menyadari ada file yang dilampirkan.",
+"Lima prinsip memo (5C) adalah Clear, Complete, Concise, Courteous, dan Correct.",
+"Tulisan bisnis yang bertujuan meyakinkan pembaca tentang suatu isu adalah persuasive writing.",
+"Hashtag bukan salah satu dari sepuluh unsur surat bisnis formal. Letterhead, reference, dan complimentary close termasuk unsurnya.",
+"Bagian rekomendasi dalam laporan bisnis berfungsi menyarankan tindakan atau solusi berdasarkan kesimpulan.",
+"Unsolicited application letter dikirim kepada perusahaan tanpa mengetahui apakah ada lowongan.",
+"Tujuan utama surat lamaran adalah mendapatkan kesempatan wawancara, bukan langsung kontrak kerja atau negosiasi gaji.",
+"Chronological resume menonjolkan posisi yang pernah dipegang dan perkembangan karier secara berurutan.",
+"\"How about next Tuesday instead?\" adalah cara sopan menyarankan waktu alternatif. Opsi lain memerintah atau menyalahkan.",
+"Skimming untuk mengetahui gagasan utama, sedangkan scanning untuk mencari informasi spesifik.",
+"ASAP adalah singkatan dari As Soon As Possible.",
+"\"Frenemies\" (gabungan friend + enemy) adalah slang. Opsi lain berupa ungkapan formal.",
+"Untuk menyapa di malam hari saat bertemu, gunakan \"Good evening\". \"Good night\" dipakai saat berpamitan atau akan tidur.",
+"CEO adalah singkatan dari Chief Executive Officer.",
+"Departemen keuangan (finance) memastikan pengeluaran tidak melebihi pemasukan dan menangani pajak.",
+"\"Bustling\" berarti sangat sibuk dan penuh aktivitas.",
+"Pada \"I'll email you later today\", kata email berfungsi sebagai kata kerja (verb).",
+"Memo adalah singkatan dari memorandum.",
+"Subject line adalah bagian memo yang menyatakan topik utamanya.",
+"Plc (public limited company) adalah singkatan perusahaan terbuka. Ltd untuk perusahaan terbatas biasa.",
+"\"Thank you for your time\" lazim dipakai untuk berterima kasih dalam surat bisnis formal. Opsi lain terlalu santai.",
+"Bagian data pribadi CV memuat nama, alamat, email, dan nomor telepon.",
+"Referees adalah orang yang dapat merekomendasikan atau memverifikasi kemampuan pelamar.",
+"Tahap pertama SQ3R adalah Survey, lalu Question, Read, Recite, dan Review.",
+"Tahap Recite meminta pembaca menceritakan kembali materi dengan kata-kata sendiri."
+];
+function showReview(){
+ const box=document.getElementById('review');box.innerHTML='';
+ const wrong=[];answers.forEach((a,i)=>{if(a!==QUESTIONS[i][2])wrong.push(i);});
+ const h=document.createElement('h2');h.textContent='Pembahasan soal yang salah';box.appendChild(h);
+ if(!wrong.length){const d=document.createElement('div');d.className='allright';d.textContent='Semua jawaban benar. Tidak ada soal yang perlu dibahas.';box.appendChild(d);return;}
+ const sub=document.createElement('div');sub.className='sub';sub.textContent=wrong.length+' soal salah atau belum dijawab.';box.appendChild(sub);
+ wrong.forEach(i=>{
+   const q=QUESTIONS[i],a=answers[i];
+   const card=document.createElement('div');card.className='rv';
+   const no=document.createElement('div');no.className='no';no.textContent='SOAL '+(i+1)+(a===null?' · TIDAK DIJAWAB':'');
+   const qt=document.createElement('div');qt.className='q';qt.textContent=q[0];
+   const m=document.createElement('div');m.className='ans mine';m.textContent='Jawaban Anda: '+(a===null?'(kosong)':letters[a]+'. '+q[1][a]);
+   const r=document.createElement('div');r.className='ans right';r.textContent='Jawaban benar: '+letters[q[2]]+'. '+q[1][q[2]];
+   const w=document.createElement('div');w.className='why';w.textContent='Penjelasan: '+EXPL[i];
+   [no,qt,m,r,w].forEach(x=>card.appendChild(x));box.appendChild(card);
+ });
 }
 function violation(reason){
  if(!securityArmed||submitted||document.getElementById('exam').style.display==='none')return;
